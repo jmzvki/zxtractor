@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>zxtractor — Kitchen Sink Style Guide</title>
+  <style>
+/* zxtractor — generated style guide shell */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  background: #f5f5f5;
+  color: #222;
+}
+
+.sg-header {
+  background: #111;
+  color: #fff;
+  padding: 2rem 2.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+.sg-header img.favicon {
+  width: 40px; height: 40px;
+  border-radius: 6px;
+  object-fit: contain;
+  background: #fff;
+  padding: 4px;
+}
+.sg-header h1 { margin: 0; font-size: 1.5rem; font-weight: 700; }
+.sg-header p  { margin: 0.25rem 0 0; font-size: 0.875rem; opacity: 0.65; }
+.sg-header a  { color: #7dd3fc; }
+
+.sg-nav {
+  background: #1e1e1e;
+  padding: 0.75rem 2.5rem;
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.sg-nav a {
+  color: #ccc;
+  text-decoration: none;
+  font-size: 0.8rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 4px;
+  border: 1px solid #444;
+}
+.sg-nav a:hover { background: #333; color: #fff; }
+
+.sg-body {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  min-height: calc(100vh - 120px);
+}
+
+.sg-sidebar {
+  background: #fff;
+  border-right: 1px solid #e0e0e0;
+  padding: 1.5rem 1rem;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+.sg-sidebar h3 {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #999;
+  margin: 1.5rem 0 0.5rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid #eee;
+}
+.sg-sidebar h3:first-child { margin-top: 0; }
+.sg-sidebar a {
+  display: block;
+  padding: 0.3rem 0.5rem;
+  font-size: 0.85rem;
+  color: #444;
+  text-decoration: none;
+  border-radius: 4px;
+}
+.sg-sidebar a:hover { background: #f0f0f0; color: #000; }
+
+.sg-content { padding: 2.5rem; max-width: 900px; }
+
+.sg-section { margin-bottom: 3.5rem; }
+.sg-section-label {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #999;
+  margin: 0 0 0.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #e8e8e8;
+}
+.sg-section h2 { margin: 0 0 1.25rem; font-size: 1.25rem; color: #111; }
+
+.ks-preview {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 2rem;
+}
+.ks-preview h1,.ks-preview h2,.ks-preview h3,
+.ks-preview h4,.ks-preview h5,.ks-preview h6 {
+  margin-top: 1.5em; margin-bottom: 0.5em; font-weight: 600;
+}
+.ks-preview p { margin: 1em 0; }
+.ks-preview blockquote {
+  border-left: 4px solid #007acc;
+  padding: 0.5em 1em;
+  background: #f9f9f9;
+  font-style: italic;
+  color: #555;
+  margin: 1em 0;
+}
+.ks-preview ul,.ks-preview ol { padding-left: 2em; margin: 1em 0; }
+.ks-preview li { margin: 0.5em 0; }
+.ks-preview table { width:100%; border-collapse:collapse; margin:1.5em 0; }
+.ks-preview th,.ks-preview td { border:1px solid #ccc; padding:0.6em; text-align:left; }
+.ks-preview th { background:#f9f9f9; }
+.ks-preview code { background:#f4f4f4; padding:0.15em 0.35em; border-radius:3px; font-family:'Courier New',monospace; }
+.ks-preview pre  { background:#f4f4f4; padding:1em; overflow-x:auto; border-radius:4px; }
+.ks-preview a    { color:#007acc; }
+.ks-preview hr   { border:none; border-top:1px solid #ddd; margin:1.5em 0; }
+.ks-preview img  { max-width:100%; height:auto; display:block; margin:1em 0; border-radius:4px; }
+
+.type-specimen { margin: 0.75rem 0; }
+.type-specimen .label { font-size:0.7rem; color:#aaa; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:0.25rem; }
+.type-specimen h1,.type-specimen h2,.type-specimen h3,
+.type-specimen h4,.type-specimen h5,.type-specimen h6 { margin:0; }
+
+.menu-preview ul { list-style:none; padding:0; margin:0 0 1rem; display:flex; gap:0.5rem; flex-wrap:wrap; }
+.menu-preview li a { padding:0.35rem 0.85rem; border-radius:4px; font-size:0.875rem; text-decoration:none; background:#f0f0f0; color:#333; border:1px solid #ddd; }
+.menu-preview li.active a,.menu-preview li a.active { background:#007acc; color:#fff; border-color:#007acc; }
+
+.sg-content ul { padding-left:1.25rem; margin:0.5rem 0; }
+.sg-content li { margin:0.3rem 0; font-size:0.9rem; }
+.sg-content code { background:#f0f0f0; padding:0.15em 0.4em; border-radius:3px; font-size:0.85em; }
+
+.sg-footer {
+  text-align:center;
+  padding:1.5rem;
+  font-size:0.75rem;
+  color:#aaa;
+  border-top:1px solid #e0e0e0;
+  background:#fff;
+}
+</style>
+</head>
+<body>
+
+<header class="sg-header">
+  
+  <div>
+    <h1>Kitchen Sink Style Guide</h1>
+    <p>Style guide extracted from <a href="https://example.com" target="_blank">example.com</a> &mdash; 2026-03-30 14:17</p>
+    <p>Sample site for zxtractor</p>
+  </div>
+</header>
+
+<nav class="sg-nav"><a href="#">Home</a>
+<a href="#">About</a>
+<a href="#">Services</a>
+<a href="#">Contact</a></nav>
+
+<div class="sg-body">
+
+  <aside class="sg-sidebar">
+    <h3>Colors</h3>
+    <a href="#colors">Color Palette</a>
+    <h3>Typography</h3>
+    <a href="#fonts">Font Families</a>
+    <a href="#type-scale">Type Scale</a>
+    <a href="#type-weights">Weights</a>
+    <a href="#line-heights">Line Heights</a>
+    <h3>Spacing</h3>
+    <a href="#spacing">Margin / Padding</a>
+    <h3>Components</h3>
+    <a href="#buttons">Buttons</a>
+    <a href="#menus">Menus</a>
+    <h3>Tokens</h3>
+    <a href="#radii">Border Radius</a>
+    <a href="#shadows">Shadows</a>
+    <a href="#transitions">Transitions</a>
+    <h3>Kitchen Sink</h3>
+    <a href="#ks-headings">Headings</a>
+    <a href="#ks-body">Body Text</a>
+    <a href="#ks-lists">Lists</a>
+    <a href="#ks-table">Table</a>
+    <a href="#ks-code">Code</a>
+    <a href="#ks-media">Images</a>
+  </aside>
+
+  <main class="sg-content">
+
+    <section class="sg-section" id="colors">
+      <p class="sg-section-label">Design Tokens</p>
+      <h2>Color Palette</h2>
+      <div style="line-height:1"><div style="display:inline-block;margin:6px;text-align:center"><div style="width:80px;height:80px;background:#007acc;border:1px solid #ddd;border-radius:6px"></div><code style="font-size:11px;display:block;margin-top:4px">#007acc</code></div><div style="display:inline-block;margin:6px;text-align:center"><div style="width:80px;height:80px;background:#333;border:1px solid #ddd;border-radius:6px"></div><code style="font-size:11px;display:block;margin-top:4px">#333</code></div><div style="display:inline-block;margin:6px;text-align:center"><div style="width:80px;height:80px;background:#555;border:1px solid #ddd;border-radius:6px"></div><code style="font-size:11px;display:block;margin-top:4px">#555</code></div><div style="display:inline-block;margin:6px;text-align:center"><div style="width:80px;height:80px;background:#ccc;border:1px solid #ddd;border-radius:6px"></div><code style="font-size:11px;display:block;margin-top:4px">#ccc</code></div><div style="display:inline-block;margin:6px;text-align:center"><div style="width:80px;height:80px;background:#f4f4f4;border:1px solid #ddd;border-radius:6px"></div><code style="font-size:11px;display:block;margin-top:4px">#f4f4f4</code></div><div style="display:inline-block;margin:6px;text-align:center"><div style="width:80px;height:80px;background:#f9f9f9;border:1px solid #ddd;border-radius:6px"></div><code style="font-size:11px;display:block;margin-top:4px">#f9f9f9</code></div></div>
+    </section>
+
+    <section class="sg-section" id="fonts">
+      <p class="sg-section-label">Typography</p>
+      <h2>Font Families</h2>
+      <ul><li><code>Segoe UI</code></li><li><code>Courier New</code></li></ul>
+    </section>
+
+    <section class="sg-section" id="type-scale">
+      <h2>Type Scale</h2>
+      <ul><li><code>16px</code></li></ul>
+    </section>
+
+    <section class="sg-section" id="type-weights">
+      <h2>Font Weights</h2>
+      <ul><li><code>600</code></li></ul>
+    </section>
+
+    <section class="sg-section" id="line-heights">
+      <h2>Line Heights</h2>
+      <ul><li><code>1.6</code></li></ul>
+    </section>
+
+    <section class="sg-section" id="spacing">
+      <p class="sg-section-label">Spacing</p>
+      <h2>Margin / Padding Values</h2>
+      <ul><li><code>2rem</code></li><li><code>1em 0</code></li><li><code>0.5em 1em</code></li><li><code>0.5em 0</code></li><li><code>2em 0</code></li><li><code>0.75em</code></li><li><code>0.2em 0.4em</code></li><li><code>1em</code></li></ul>
+    </section>
+
+    <section class="sg-section" id="buttons">
+      <p class="sg-section-label">Components</p>
+      <h2>Buttons</h2>
+      <div class="ks-preview"><button style="margin:4px 6px;padding:0.45em 1.1em;border:1px solid #ccc;border-radius:4px;cursor:pointer">Learn More</button>
+<button style="margin:4px 6px;padding:0.45em 1.1em;border:1px solid #ccc;border-radius:4px;cursor:pointer">Get Started</button></div>
+    </section>
+
+    <section class="sg-section" id="menus">
+      <h2>Menus</h2>
+      <div class="ks-preview menu-preview">
+        <strong>Primary</strong>
+        <ul class="primary-menu">
+          <li class="menu-item"><a href="#">Home</a></li>
+          <li class="menu-item active"><a href="#" class="active">About</a></li>
+          <li class="menu-item"><a href="#">Services</a></li>
+          <li class="menu-item"><a href="#">Contact</a></li>
+        </ul>
+        <strong>Secondary</strong>
+        <ul class="secondary-menu">
+          <li class="menu-item"><a href="#">Blog</a></li>
+          <li class="menu-item active"><a href="#" class="active">Portfolio</a></li>
+          <li class="menu-item"><a href="#">FAQ</a></li>
+        </ul>
+        <strong>Footer</strong>
+        <ul class="footer-menu">
+          <li class="menu-item"><a href="#">Privacy</a></li>
+          <li class="menu-item"><a href="#">Terms</a></li>
+          <li class="menu-item active"><a href="#" class="active">Sitemap</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sg-section" id="radii">
+      <p class="sg-section-label">Tokens</p>
+      <h2>Border Radius</h2>
+      <ul><li><code>4px</code></li></ul>
+    </section>
+
+    <section class="sg-section" id="shadows">
+      <h2>Box Shadows</h2>
+      <em>None found</em>
+    </section>
+
+    <section class="sg-section" id="transitions">
+      <h2>Transitions</h2>
+      <em>None found</em>
+    </section>
+
+    <section class="sg-section" id="ks-headings">
+      <p class="sg-section-label">Kitchen Sink</p>
+      <h2>Headings</h2>
+      <div class="ks-preview">
+        <div class="type-specimen"><div class="label">H1</div><h1>Kitchen Sink Style Guide</h1></div>
+        <div class="type-specimen"><div class="label">H2</div><h2>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</h2></div>
+        <div class="type-specimen"><div class="label">H3</div><h3>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</h3></div>
+        <div class="type-specimen"><div class="label">H4</div><h4>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</h4></div>
+        <div class="type-specimen"><div class="label">H5</div><h5>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</h5></div>
+        <div class="type-specimen"><div class="label">H6</div><h6>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</h6></div>
+      </div>
+    </section>
+
+    <section class="sg-section" id="ks-body">
+      <h2>Body Text</h2>
+      <div class="ks-preview">
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi et dui fermentum, faucibus tellus in, finibus sem.</p>
+        <blockquote>"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante."</blockquote>
+        <p>Inline <a href="#">link example</a> and <code>inline code</code> within a paragraph.</p>
+        <hr>
+      </div>
+    </section>
+
+    <section class="sg-section" id="ks-lists">
+      <h2>Lists</h2>
+      <div class="ks-preview">
+        <strong>Unordered</strong>
+        <ul>
+          <li>Lorem ipsum dolor sit amet</li>
+          <li>Consectetur adipiscing elit</li>
+          <li>Integer nec odio</li>
+        </ul>
+        <strong>Ordered</strong>
+        <ol>
+          <li>Praesent libero</li>
+          <li>Sed cursus ante dapibus</li>
+          <li>Nulla quis sem at nibh elementum imperdiet</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="sg-section" id="ks-table">
+      <h2>Table</h2>
+      <div class="ks-preview">
+        <table>
+          <thead><tr><th>Column A</th><th>Column B</th><th>Column C</th></tr></thead>
+          <tbody>
+            <tr><td>Lorem</td><td>Ipsum</td><td>Dolor</td></tr>
+            <tr><td>Sit</td><td>Amet</td><td>Consectetur</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="sg-section" id="ks-code">
+      <h2>Code</h2>
+      <div class="ks-preview">
+        <pre><code>function greet(name) {
+  return `Hello, ${name}!`;
+}</code></pre>
+      </div>
+    </section>
+
+    <section class="sg-section" id="ks-media">
+      <h2>Images</h2>
+      <div class="ks-preview">
+        <img src="https://placehold.co/400x200" alt="Placeholder" />
+        <a href="#"><img src="https://placehold.co/400x200" alt="Linked placeholder" /></a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer class="sg-footer">
+  Generated by <strong>zxtractor</strong> &mdash;
+  <a href="https://example.com" target="_blank">example.com</a> &mdash; 2026-03-30 14:17
+</footer>
+
+</body>
+</html>
